@@ -36,7 +36,7 @@
         .btn:hover { opacity: 0.85; }
         .scan-btn { background-color: #089981; }
         .download-btn { background-color: #2962ff; }
-        
+
         .live-indicator {
             display: flex; align-items: center; font-size: 13px; color: var(--text-muted); font-weight: 500;
         }
@@ -45,9 +45,9 @@
             margin-right: 8px; box-shadow: 0 0 10px #089981; animation: blink 2s infinite;
         }
         @keyframes blink { 0% {opacity: 1;} 50% {opacity: 0.3;} 100% {opacity: 1;} }
-        
+
         .container { padding: 25px 30px; max-width: 1300px; margin: auto; }
-        
+
         /* Action Bar */
         .action-bar {
             display: flex;
@@ -65,7 +65,7 @@
         }
         .tab-btn.active { background-color: var(--accent); color: #ffffff; border-color: var(--accent); }
         .tab-btn:hover:not(.active) { background-color: #1e222d; color: var(--text-main); }
-        
+
         /* Tables */
         .table-container {
             background: var(--panel-bg); border: 1px solid var(--border-color);
@@ -79,13 +79,13 @@
             text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
         }
         tr:hover { background-color: #1e222d; }
-        
+
         /* Clickable Stock Symbol */
         .symbol-link {
             font-weight: 700; color: #5199ff; font-size: 15px; cursor: pointer; text-decoration: underline;
         }
         .symbol-link:hover { color: #82b1ff; }
-        
+
         .time-col { color: var(--text-muted); font-size: 13px; }
         .price-col { font-family: monospace; font-size: 14px; }
         .empty-msg { text-align: center; padding: 40px; color: var(--text-muted); font-style: italic; }
@@ -107,28 +107,14 @@
         <!-- Action Bar with Tabs and Download Button -->
         <div class="action-bar">
             <div class="tabs">
-                <button class="tab-btn active" onclick="switchTab('tab05m', 'First_05Min_Wick_Reversal', event)">📁 First 05 min 1% Wick Reversal or Any Time</button>
-                <button class="tab-btn" onclick="switchTab('tab15m', 'MTF_15Min_Wick_Reversal', event)">📁 MTF time (15 Minute) 1% Wick Reversal</button>
+                <button class="tab-btn active" onclick="switchTab('tab15m', 'MTF_15Min_Wick_Reversal', event)">📁 MTF time (15 Minute) 1% Wick Reversal</button>
                 <button class="tab-btn" onclick="switchTab('tabHourly', 'Hourly_1.5pct_Wick', event)">📁 Hourly (1h) 1.5% Wick Reversal</button>
-                <button class="tab-btn" onclick="switchTab('tabZone', 'Normal_Zone_Alerts', event)">📁 Normal Zone Alert Scanner (0.50%)</button>
             </div>
             <button onclick="downloadCSV()" class="btn download-btn">📥 Download Active Tab CSV</button>
         </div>
 
-        <!-- Tab 1: First 05 min 1% Wick Reversal or Any Time -->
-        <div id="tab05m" class="table-container active">
-            <table>
-                <thead>
-                    <tr><th>Time</th><th>Symbol</th><th>LTP</th><th>Signal Alert</th><th>TradingView Symbol</th></tr>
-                </thead>
-                <tbody id="body05m">
-                    <tr><td colspan="5" class="empty-msg">Waiting for Cloud Data...</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Tab 2: MTF time (15 Minute) 1% Wick Reversal -->
-        <div id="tab15m" class="table-container">
+        <!-- Tab 1: MTF time (15 Minute) 1% Wick Reversal -->
+        <div id="tab15m" class="table-container active">
             <table>
                 <thead>
                     <tr><th>Time</th><th>Symbol</th><th>LTP</th><th>Signal Alert</th><th>TradingView Symbol</th></tr>
@@ -139,7 +125,7 @@
             </table>
         </div>
 
-        <!-- Tab 3: Hourly (1h) 1.5% Wick Reversal -->
+        <!-- Tab 2: Hourly (1h) 1.5% Wick Reversal -->
         <div id="tabHourly" class="table-container">
             <table>
                 <thead>
@@ -150,42 +136,24 @@
                 </tbody>
             </table>
         </div>
-
-        <!-- Tab 4: Normal Zone Alert Scanner (0.50%) -->
-        <div id="tabZone" class="table-container">
-            <table>
-                <thead>
-                    <tr><th>Time</th><th>Symbol</th><th>LTP</th><th>Signal Alert</th><th>TradingView Symbol</th></tr>
-                </thead>
-                <tbody id="bodyZone">
-                    <tr><td colspan="5" class="empty-msg">Waiting for Cloud Data...</td></tr>
-                </tbody>
-            </table>
-        </div>
     </div>
 
     <script>
-        let currentActiveSource = "scanner_05m_wick";
-        let currentFileName = "First_05Min_Wick_Reversal";
+        let currentActiveSource = "scanner_15m_wick";
+        let currentFileName = "MTF_15Min_Wick_Reversal";
 
         function switchTab(tabId, fileName, event) {
             document.querySelectorAll('.table-container').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            
+
             document.getElementById(tabId).classList.add('active');
             event.currentTarget.classList.add('active');
 
-            if(tabId === 'tab05m') {
-                currentActiveSource = "scanner_05m_wick";
-                currentFileName = fileName;
-            } else if(tabId === 'tab15m') {
+            if (tabId === 'tab15m') {
                 currentActiveSource = "scanner_15m_wick";
                 currentFileName = fileName;
-            } else if(tabId === 'tabHourly') {
+            } else if (tabId === 'tabHourly') {
                 currentActiveSource = "hourly_wick_scanner";
-                currentFileName = fileName;
-            } else if(tabId === 'tabZone') {
-                currentActiveSource = "normal_zone_scanner";
                 currentFileName = fileName;
             }
         }
@@ -212,25 +180,19 @@
             try {
                 let response = await fetch('/api/data');
                 globalData = await response.json();
-                
-                let body05m = document.getElementById('body05m');
+
                 let body15m = document.getElementById('body15m');
                 let bodyHourly = document.getElementById('bodyHourly');
-                let bodyZone = document.getElementById('bodyZone');
-                
-                body05m.innerHTML = "";
+
                 body15m.innerHTML = "";
                 bodyHourly.innerHTML = "";
-                bodyZone.innerHTML = "";
-                
-                let c05 = false, c15 = false, cHourly = false, cZone = false;
+
+                let c15 = false, cHourly = false;
 
                 globalData.forEach(item => {
                     let tvSymbol = `NSE:${item.symbol},`;
-                    let interval = "5";
-                    if(item.source === "scanner_15m_wick") interval = "15";
-                    if(item.source === "hourly_wick_scanner") interval = "60";
-                    if(item.source === "normal_zone_scanner") interval = "1";
+                    let interval = "15";
+                    if (item.source === "hourly_wick_scanner") interval = "60";
 
                     let row = `<tr>
                         <td class="time-col">${item.time}</td>
@@ -239,27 +201,19 @@
                         <td>${item.signal}</td>
                         <td class="price-col" style="color: #2962ff; font-weight: bold;">${tvSymbol}</td>
                     </tr>`;
-                    
-                    if(item.source === "scanner_05m_wick") {
-                        body05m.innerHTML += row;
-                        c05 = true;
-                    } else if(item.source === "scanner_15m_wick") {
+
+                    if (item.source === "scanner_15m_wick") {
                         body15m.innerHTML += row;
                         c15 = true;
-                    } else if(item.source === "hourly_wick_scanner") {
+                    } else if (item.source === "hourly_wick_scanner") {
                         bodyHourly.innerHTML += row;
                         cHourly = true;
-                    } else if(item.source === "normal_zone_scanner") {
-                        bodyZone.innerHTML += row;
-                        cZone = true;
                     }
                 });
 
-                if(!c05) body05m.innerHTML = `<tr><td colspan="5" class="empty-msg">No signals found today.</td></tr>`;
-                if(!c15) body15m.innerHTML = `<tr><td colspan="5" class="empty-msg">No signals found today.</td></tr>`;
-                if(!cHourly) bodyHourly.innerHTML = `<tr><td colspan="5" class="empty-msg">No signals found today.</td></tr>`;
-                if(!cZone) bodyZone.innerHTML = `<tr><td colspan="5" class="empty-msg">No alerts found within target zone.</td></tr>`;
-                
+                if (!c15) body15m.innerHTML = `<tr><td colspan="5" class="empty-msg">No signals found today.</td></tr>`;
+                if (!cHourly) bodyHourly.innerHTML = `<tr><td colspan="5" class="empty-msg">No signals found today.</td></tr>`;
+
             } catch (error) {
                 console.error("Sync Error:", error);
             }
@@ -272,14 +226,14 @@
 
         function downloadCSV() {
             let filteredData = globalData.filter(item => item.source === currentActiveSource);
-            
-            if(filteredData.length === 0) {
+
+            if (filteredData.length === 0) {
                 alert("No data available to download in this tab!");
                 return;
             }
 
             let csvContent = "data:text/csv;charset=utf-8,Time,Symbol,Price,Signal,TradingView Symbol\r\n";
-            
+
             filteredData.forEach(item => {
                 let tvSymbol = `NSE:${item.symbol},`;
                 let cleanSignal = item.signal.replace(/<[^>]*>?/gm, '');
@@ -297,7 +251,7 @@
         }
 
         loadData();
-        setInterval(loadData, 15000); 
+        setInterval(loadData, 15000);
     </script>
 </body>
 </html>
