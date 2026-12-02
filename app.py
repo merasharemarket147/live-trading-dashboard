@@ -29,89 +29,26 @@ def home():
 def get_data():
     return jsonify(daily_data_history)
 
-# Yeh link aapke saare active scanners ek sath chalayega
+# Yeh link aapke active scanners chalayega
 @app.route('/trigger-scanner')
 def run_scanner():
     global daily_data_history
     watchlist_file = "watchlist.csv"
-    zone_file = "zones.csv"
     
     today_str = datetime.now(tz).strftime("%Y-%m-%d")
     new_signals_count = 0
 
-    # watchlist.csv check karna pehle 3 scanners ke liye
     stocks_list = []
     if os.path.exists(watchlist_file):
         try:
             watchlist_df = pd.read_csv(watchlist_file)
             if 'Symbol' in watchlist_df.columns:
                 stocks_list = watchlist_df['Symbol'].dropna().tolist()
-        except Exception as e:
+        except Exception:
             pass
 
     # -------------------------------------------------------------------------
-    # SCANNER 1: First 05 min 1% Wick Reversal or Any Time
-    # -------------------------------------------------------------------------
-    if stocks_list:
-        for symbol in stocks_list:
-            clean_name = symbol.replace(".NS", "")
-            try:
-                df_5m = yf.download(symbol, period="5d", interval="5m", progress=False, session=session)
-                if not df_5m.empty:
-                    if isinstance(df_5m.columns, pd.MultiIndex):
-                        df_5m.columns = df_5m.columns.get_level_values(0)
-                    df_5m.dropna(inplace=True)
-                    df_5m.reset_index(inplace=True)
-                    
-                    time_col_5 = 'Datetime' if 'Datetime' in df_5m.columns else 'index'
-                    if df_5m[time_col_5].dt.tz is None:
-                        df_5m[time_col_5] = df_5m[time_col_5].dt.tz_localize('UTC').dt.tz_convert('Asia/Kolkata')
-                    else:
-                        df_5m[time_col_5] = df_5m[time_col_5].dt.tz_convert('Asia/Kolkata')
-                        
-                    today_filter_date = datetime.now(tz).date()
-                    df_5m['Just_Date'] = df_5m[time_col_5].dt.date
-                    today_5m = df_5m[df_5m['Just_Date'] == today_filter_date].copy()
-                    
-                    if not today_5m.empty and float(today_5m['Close'].iloc[-1]) >= 100:
-                        today_5m['Max_OC'] = today_5m[['Open', 'Close']].max(axis=1)
-                        today_5m['Min_OC'] = today_5m[['Open', 'Close']].min(axis=1)
-                        today_5m['Upper_Wick'] = today_5m['High'] - today_5m['Max_OC']
-                        today_5m['Lower_Wick'] = today_5m['Min_OC'] - today_5m['Low']
-                        today_5m['Upper_Pct'] = (today_5m['Upper_Wick'] / today_5m['Close']) * 100
-                        today_5m['Lower_Pct'] = (today_5m['Lower_Wick'] / today_5m['Close']) * 100
-                        
-                        buy_wicks_5 = today_5m[today_5m['Lower_Pct'] >= 1.0]
-                        sell_wicks_5 = today_5m[today_5m['Upper_Pct'] >= 1.0]
-                        
-                        for _, row in buy_wicks_5.iterrows():
-                            t_str = row[time_col_5].strftime("%Y-%m-%d %H:%M")
-                            sig_id = f"05m_{clean_name}_{t_str}_BUY"
-                            if not any(item.get('id') == sig_id for item in daily_data_history):
-                                daily_data_history.insert(0, {
-                                    "id": sig_id, "time": t_str, "symbol": clean_name,
-                                    "price": round(row['Close'], 2),
-                                    "signal": f"<span style='color:green;font-weight:bold;'>BUY 05m (Low Wick {round(row['Lower_Pct'], 2)}%)</span>",
-                                    "source": "scanner_05m_wick"
-                                })
-                                new_signals_count += 1
-                                
-                        for _, row in sell_wicks_5.iterrows():
-                            t_str = row[time_col_5].strftime("%Y-%m-%d %H:%M")
-                            sig_id = f"05m_{clean_name}_{t_str}_SELL"
-                            if not any(item.get('id') == sig_id for item in daily_data_history):
-                                daily_data_history.insert(0, {
-                                    "id": sig_id, "time": t_str, "symbol": clean_name,
-                                    "price": round(row['Close'], 2),
-                                    "signal": f"<span style='color:red;font-weight:bold;'>SELL 05m (Up Wick {round(row['Upper_Pct'], 2)}%)</span>",
-                                    "source": "scanner_05m_wick"
-                                })
-                                new_signals_count += 1
-            except Exception as e:
-                continue
-
-    # -------------------------------------------------------------------------
-    # SCANNER 2: MTF time (15 Minute) 1% Wick Reversal
+    # SCANNER 1: MTF time (15 Minute) 1% Wick Reversal
     # -------------------------------------------------------------------------
     if stocks_list:
         for symbol in stocks_list:
@@ -168,11 +105,11 @@ def run_scanner():
                                     "source": "scanner_15m_wick"
                                 })
                                 new_signals_count += 1
-            except Exception as e:
+            except Exception:
                 continue
 
     # -------------------------------------------------------------------------
-    # SCANNER 3: Hourly (1h) 1.5% Wick Reversal
+    # SCANNER 2: Hourly (1h) 1.5% Wick Reversal
     # -------------------------------------------------------------------------
     if stocks_list:
         wick_threshold = 1.5
@@ -240,83 +177,8 @@ def run_scanner():
                                 "source": "hourly_wick_scanner"
                             })
                             new_signals_count += 1
-            except Exception as e:
+            except Exception:
                 continue
-
-    # -------------------------------------------------------------------------
-    # SCANNER 4: Historical Zone Alert Scanner (Last 5 Days Daily High/Low)
-    # -------------------------------------------------------------------------
-    if os.path.exists(zone_file):
-        try:
-            df_zones = pd.read_csv(zone_file)
-            stock_col = 'Stock' if 'Stock' in df_zones.columns else ('Stock Symbol' if 'Stock Symbol' in df_zones.columns else None)
-            price_col = 'Entry Price' if 'Entry Price' in df_zones.columns else ('Zone Entry Price' if 'Zone Entry Price' in df_zones.columns else None)
-            
-            if not df_zones.empty and stock_col and price_col:
-                alert_buffer_pct = 0.50
-                for index, row in df_zones.iterrows():
-                    try:
-                        raw_symbol = str(row[stock_col]).strip().upper()
-                        direction = str(row['Direction']).strip().title()
-                        entry_price = float(row[price_col])
-                        strategy_name = str(row['Strategy']).strip() if 'Strategy' in df_zones.columns and pd.notna(row['Strategy']) else "N/A"
-                        
-                        yf_symbol = raw_symbol + ".NS"
-                        # Pichle 5 din ka daily data fetch karna
-                        hist = yf.download(yf_symbol, period="5d", interval="1d", progress=False, session=session)
-                        
-                        if hist.empty:
-                            continue
-                            
-                        if isinstance(hist.columns, pd.MultiIndex):
-                            hist.columns = hist.columns.get_level_values(0)
-                        hist.dropna(inplace=True)
-                        hist.reset_index(inplace=True)
-                        
-                        date_col = 'Date' if 'Date' in hist.columns else hist.columns[0]
-                        
-                        for _, day_row in hist.iterrows():
-                            day_date_obj = pd.to_datetime(day_row[date_col])
-                            day_date_str = day_date_obj.strftime("%Y-%m-%d")
-                            
-                            day_high = float(day_row['High'])
-                            day_low = float(day_row['Low'])
-                            day_close = float(day_row['Close'])
-                            
-                            if day_low <= entry_price <= day_high:
-                                closest_price = entry_price
-                            elif entry_price > day_high:
-                                closest_price = day_high
-                            else:
-                                closest_price = day_low
-                                
-                            price_diff = abs(closest_price - entry_price)
-                            diff_pct = (price_diff / entry_price) * 100
-                            
-                            if diff_pct <= alert_buffer_pct:
-                                position = "Above Zone" if day_close > entry_price else "Below Zone"
-                                
-                                if direction == "Buy":
-                                    sig_text = f"<span style='color:green;font-weight:bold;'>🟢 BUY ALERT [{strategy_name}] | Close: ₹{day_close:.2f} | Target: ₹{entry_price} | Gap: {diff_pct:.2f}% ({position})</span>"
-                                else:
-                                    sig_text = f"<span style='color:red;font-weight:bold;'>🔴 SELL ALERT [{strategy_name}] | Close: ₹{day_close:.2f} | Target: ₹{entry_price} | Gap: {diff_pct:.2f}% ({position})</span>"
-                                    
-                                sig_id = f"zone_{raw_symbol}_{entry_price}_{direction}_{day_date_str}"
-                                
-                                if not any(item.get('id') == sig_id for item in daily_data_history):
-                                    daily_data_history.insert(0, {
-                                        "id": sig_id,
-                                        "time": f"{day_date_str} (Daily)",
-                                        "symbol": raw_symbol,
-                                        "price": round(day_close, 2),
-                                        "signal": sig_text,
-                                        "source": "normal_zone_scanner"
-                                    })
-                                    new_signals_count += 1
-                    except Exception as e:
-                        continue
-        except Exception as e:
-            pass
 
     # -------------------------------------------------------------------------
     # SORTING LOGIC: Today's items first, then older ones
