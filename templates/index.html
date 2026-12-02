@@ -109,6 +109,8 @@
             <div class="tabs">
                 <button class="tab-btn active" onclick="switchTab('tab15m', 'MTF_15Min_Wick_Reversal', event)">📁 MTF time (15 Minute) 1% Wick Reversal</button>
                 <button class="tab-btn" onclick="switchTab('tabHourly', 'Hourly_1.5pct_Wick', event)">📁 Hourly (1h) 1.5% Wick Reversal</button>
+                <button class="tab-btn" onclick="switchTab('tabRsi', 'Hourly_RSI_20_80', event)">📁 Hourly RSI (<=20 / >=80)</button>
+                <button class="tab-btn" onclick="switchTab('tabHa16', 'HA_16_Red_Hourly', event)">📁 Heikin Ashi 16 Red Candles</button>
             </div>
             <button onclick="downloadCSV()" class="btn download-btn">📥 Download Active Tab CSV</button>
         </div>
@@ -136,6 +138,30 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- Tab 3: Hourly RSI -->
+        <div id="tabRsi" class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Time</th><th>Symbol</th><th>LTP</th><th>Signal Alert</th><th>TradingView Symbol</th></tr>
+                </thead>
+                <tbody id="bodyRsi">
+                    <tr><td colspan="5" class="empty-msg">Waiting for Cloud Data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tab 4: Heikin Ashi 16 Red Candles -->
+        <div id="tabHa16" class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Time</th><th>Symbol</th><th>LTP</th><th>Signal Alert</th><th>TradingView Symbol</th></tr>
+                </thead>
+                <tbody id="bodyHa16">
+                    <tr><td colspan="5" class="empty-msg">Waiting for Cloud Data...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <script>
@@ -154,6 +180,12 @@
                 currentFileName = fileName;
             } else if (tabId === 'tabHourly') {
                 currentActiveSource = "hourly_wick_scanner";
+                currentFileName = fileName;
+            } else if (tabId === 'tabRsi') {
+                currentActiveSource = "rsi_hourly_scanner";
+                currentFileName = fileName;
+            } else if (tabId === 'tabHa16') {
+                currentActiveSource = "ha_16_red_scanner";
                 currentFileName = fileName;
             }
         }
@@ -183,16 +215,22 @@
 
                 let body15m = document.getElementById('body15m');
                 let bodyHourly = document.getElementById('bodyHourly');
+                let bodyRsi = document.getElementById('bodyRsi');
+                let bodyHa16 = document.getElementById('bodyHa16');
 
                 body15m.innerHTML = "";
                 bodyHourly.innerHTML = "";
+                bodyRsi.innerHTML = "";
+                bodyHa16.innerHTML = "";
 
-                let c15 = false, cHourly = false;
+                let c15 = false, cHourly = false, cRsi = false, cHa16 = false;
 
                 globalData.forEach(item => {
                     let tvSymbol = `NSE:${item.symbol},`;
                     let interval = "15";
                     if (item.source === "hourly_wick_scanner") interval = "60";
+                    if (item.source === "rsi_hourly_scanner") interval = "60";
+                    if (item.source === "ha_16_red_scanner") interval = "60";
 
                     let row = `<tr>
                         <td class="time-col">${item.time}</td>
@@ -208,11 +246,19 @@
                     } else if (item.source === "hourly_wick_scanner") {
                         bodyHourly.innerHTML += row;
                         cHourly = true;
+                    } else if (item.source === "rsi_hourly_scanner") {
+                        bodyRsi.innerHTML += row;
+                        cRsi = true;
+                    } else if (item.source === "ha_16_red_scanner") {
+                        bodyHa16.innerHTML += row;
+                        cHa16 = true;
                     }
                 });
 
                 if (!c15) body15m.innerHTML = `<tr><td colspan="5" class="empty-msg">No signals found today.</td></tr>`;
                 if (!cHourly) bodyHourly.innerHTML = `<tr><td colspan="5" class="empty-msg">No signals found today.</td></tr>`;
+                if (!cRsi) bodyRsi.innerHTML = `<tr><td colspan="5" class="empty-msg">No RSI signals found in last 14 candles.</td></tr>`;
+                if (!cHa16) bodyHa16.innerHTML = `<tr><td colspan="5" class="empty-msg">No 16 Red HA signals found today.</td></tr>`;
 
             } catch (error) {
                 console.error("Sync Error:", error);
