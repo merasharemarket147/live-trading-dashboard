@@ -11,30 +11,42 @@ warnings.filterwarnings('ignore')
 
 app = Flask(__name__)
 
-# Din bhar ka data save rakhne ke liye list
 daily_data_history = []
 tz = pytz.timezone('Asia/Kolkata')
 
-# Yahoo Finance ko block hone se rokne ke liye Fake Browser Session
 session = requests.Session()
 session.headers.update({
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 })
 
+
+def calculate_rsi_tv(series, period=14):
+    delta = series.diff()
+    gain = (delta.where(delta > 0, 0)).copy()
+    loss = (-delta.where(delta < 0, 0)).copy()
+
+    avg_gain = gain.ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
+    avg_loss = loss.ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
+
+    rs = avg_gain / avg_loss
+    return 100 - (100 / (1 + rs))
+
+
 @app.route('/')
 def home():
     return render_template('index.html')
+
 
 @app.route('/api/data')
 def get_data():
     return jsonify(daily_data_history)
 
-# Yeh link aapke active scanners chalayega
+
 @app.route('/trigger-scanner')
 def run_scanner():
     global daily_data_history
     watchlist_file = "watchlist.csv"
-    
+
     today_str = datetime.now(tz).strftime("%Y-%m-%d")
     new_signals_count = 0
 
@@ -60,17 +72,17 @@ def run_scanner():
                         df_15m.columns = df_15m.columns.get_level_values(0)
                     df_15m.dropna(inplace=True)
                     df_15m.reset_index(inplace=True)
-                    
+
                     time_col_15 = 'Datetime' if 'Datetime' in df_15m.columns else 'index'
                     if df_15m[time_col_15].dt.tz is None:
                         df_15m[time_col_15] = df_15m[time_col_15].dt.tz_localize('UTC').dt.tz_convert('Asia/Kolkata')
                     else:
                         df_15m[time_col_15] = df_15m[time_col_15].dt.tz_convert('Asia/Kolkata')
-                        
+
                     today_filter_date = datetime.now(tz).date()
                     df_15m['Just_Date'] = df_15m[time_col_15].dt.date
                     today_15m = df_15m[df_15m['Just_Date'] == today_filter_date].copy()
-                    
+
                     if not today_15m.empty and float(today_15m['Close'].iloc[-1]) >= 100:
                         today_15m['Max_OC'] = today_15m[['Open', 'Close']].max(axis=1)
                         today_15m['Min_OC'] = today_15m[['Open', 'Close']].min(axis=1)
@@ -78,30 +90,34 @@ def run_scanner():
                         today_15m['Lower_Wick'] = today_15m['Min_OC'] - today_15m['Low']
                         today_15m['Upper_Pct'] = (today_15m['Upper_Wick'] / today_15m['Close']) * 100
                         today_15m['Lower_Pct'] = (today_15m['Lower_Wick'] / today_15m['Close']) * 100
-                        
+
                         buy_wicks = today_15m[today_15m['Lower_Pct'] >= 1.0]
                         sell_wicks = today_15m[today_15m['Upper_Pct'] >= 1.0]
-                        
+
                         for _, row in buy_wicks.iterrows():
                             t_str = row[time_col_15].strftime("%Y-%m-%d %H:%M")
                             sig_id = f"15m_{clean_name}_{t_str}_BUY_WICK"
                             if not any(item.get('id') == sig_id for item in daily_data_history):
                                 daily_data_history.insert(0, {
-                                    "id": sig_id, "time": t_str, "symbol": clean_name,
-                                    "price": round(row['Close'], 2),
-                                    "signal": f"<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick {round(row['Lower_Pct'], 2)}%)</span>",
+                                    "id": sig_id,
+                                    "time": t_str,
+                                    "symbol": clean_name,
+                                    "price": round(float(row['Close']), 2),
+                                    "signal": f"<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick {round(float(row['Lower_Pct']), 2)}%)</span>",
                                     "source": "scanner_15m_wick"
                                 })
                                 new_signals_count += 1
-                                
+
                         for _, row in sell_wicks.iterrows():
                             t_str = row[time_col_15].strftime("%Y-%m-%d %H:%M")
                             sig_id = f"15m_{clean_name}_{t_str}_SELL_WICK"
                             if not any(item.get('id') == sig_id for item in daily_data_history):
                                 daily_data_history.insert(0, {
-                                    "id": sig_id, "time": t_str, "symbol": clean_name,
-                                    "price": round(row['Close'], 2),
-                                    "signal": f"<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick {round(row['Upper_Pct'], 2)}%)</span>",
+                                    "id": sig_id,
+                                    "time": t_str,
+                                    "symbol": clean_name,
+                                    "price": round(float(row['Close']), 2),
+                                    "signal": f"<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick {round(float(row['Upper_Pct']), 2)}%)</span>",
                                     "source": "scanner_15m_wick"
                                 })
                                 new_signals_count += 1
@@ -152,13 +168,15 @@ def run_scanner():
                 if not buy_signals_1h.empty or not sell_signals_1h.empty:
                     for _, row in buy_signals_1h.iterrows():
                         candle_time = row[time_col_1h].strftime("%Y-%m-%d %H:%M")
-                        wick_pct = round(row['Lower_Wick_Pct'], 2)
+                        wick_pct = round(float(row['Lower_Wick_Pct']), 2)
                         sig_id = f"1h_{clean_name}_{candle_time}_BUY"
 
                         if not any(item.get('id') == sig_id for item in daily_data_history):
                             daily_data_history.insert(0, {
-                                "id": sig_id, "time": candle_time, "symbol": clean_name,
-                                "price": round(row['Close'], 2),
+                                "id": sig_id,
+                                "time": candle_time,
+                                "symbol": clean_name,
+                                "price": round(float(row['Close']), 2),
                                 "signal": f"<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick {wick_pct}%)</span>",
                                 "source": "hourly_wick_scanner"
                             })
@@ -166,13 +184,15 @@ def run_scanner():
 
                     for _, row in sell_signals_1h.iterrows():
                         candle_time = row[time_col_1h].strftime("%Y-%m-%d %H:%M")
-                        wick_pct = round(row['Upper_Wick_Pct'], 2)
+                        wick_pct = round(float(row['Upper_Wick_Pct']), 2)
                         sig_id = f"1h_{clean_name}_{candle_time}_SELL"
 
                         if not any(item.get('id') == sig_id for item in daily_data_history):
                             daily_data_history.insert(0, {
-                                "id": sig_id, "time": candle_time, "symbol": clean_name,
-                                "price": round(row['Close'], 2),
+                                "id": sig_id,
+                                "time": candle_time,
+                                "symbol": clean_name,
+                                "price": round(float(row['Close']), 2),
                                 "signal": f"<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick {wick_pct}%)</span>",
                                 "source": "hourly_wick_scanner"
                             })
@@ -181,20 +201,169 @@ def run_scanner():
                 continue
 
     # -------------------------------------------------------------------------
+    # SCANNER 3: Hourly RSI (<= 20 Oversold / >= 80 Overbought)
+    # -------------------------------------------------------------------------
+    if stocks_list:
+        rsi_lower = 20.0
+        rsi_upper = 80.0
+        lookback_candles = 14
+
+        for symbol in stocks_list:
+            clean_name = symbol.replace(".NS", "")
+            try:
+                df_rsi = yf.download(symbol, period="3mo", interval="1h", progress=False, session=session)
+                if df_rsi.empty or len(df_rsi) < lookback_candles + 50:
+                    continue
+
+                if isinstance(df_rsi.columns, pd.MultiIndex):
+                    df_rsi.columns = df_rsi.columns.get_level_values(0)
+
+                df_rsi.dropna(inplace=True)
+                df_rsi.reset_index(inplace=True)
+
+                time_col_rsi = 'Datetime' if 'Datetime' in df_rsi.columns else 'index'
+                if df_rsi[time_col_rsi].dt.tz is None:
+                    df_rsi[time_col_rsi] = df_rsi[time_col_rsi].dt.tz_localize('UTC').dt.tz_convert('Asia/Kolkata')
+                else:
+                    df_rsi[time_col_rsi] = df_rsi[time_col_rsi].dt.tz_convert('Asia/Kolkata')
+
+                df_rsi['RSI'] = calculate_rsi_tv(df_rsi['Close'], 14)
+                last_n_candles = df_rsi.tail(lookback_candles)
+
+                oversold_candles = last_n_candles[last_n_candles['RSI'] <= rsi_lower]
+                overbought_candles = last_n_candles[last_n_candles['RSI'] >= rsi_upper]
+
+                current_price = round(float(df_rsi['Close'].iloc[-1]), 2)
+
+                if not oversold_candles.empty:
+                    lowest_rsi_row = oversold_candles.loc[oversold_candles['RSI'].idxmin()]
+                    lowest_rsi_val = round(float(lowest_rsi_row['RSI']), 2)
+                    touch_time_str = lowest_rsi_row[time_col_rsi].strftime("%Y-%m-%d %H:%M")
+                    sig_id = f"rsi_os_{clean_name}_{touch_time_str}"
+
+                    if not any(item.get('id') == sig_id for item in daily_data_history):
+                        daily_data_history.insert(0, {
+                            "id": sig_id,
+                            "time": touch_time_str,
+                            "symbol": clean_name,
+                            "price": current_price,
+                            "signal": f"<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: {lowest_rsi_val}</span>",
+                            "source": "rsi_hourly_scanner"
+                        })
+                        new_signals_count += 1
+
+                if not overbought_candles.empty:
+                    highest_rsi_row = overbought_candles.loc[overbought_candles['RSI'].idxmax()]
+                    highest_rsi_val = round(float(highest_rsi_row['RSI']), 2)
+                    touch_time_str = highest_rsi_row[time_col_rsi].strftime("%Y-%m-%d %H:%M")
+                    sig_id = f"rsi_ob_{clean_name}_{touch_time_str}"
+
+                    if not any(item.get('id') == sig_id for item in daily_data_history):
+                        daily_data_history.insert(0, {
+                            "id": sig_id,
+                            "time": touch_time_str,
+                            "symbol": clean_name,
+                            "price": current_price,
+                            "signal": f"<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: {highest_rsi_val}</span>",
+                            "source": "rsi_hourly_scanner"
+                        })
+                        new_signals_count += 1
+            except Exception:
+                continue
+
+    # -------------------------------------------------------------------------
+    # SCANNER 4: Heikin Ashi 16 Red Candles (Hourly)
+    # -------------------------------------------------------------------------
+    if stocks_list:
+        required_red_candles = 16
+        for symbol in stocks_list:
+            clean_name = symbol.replace(".NS", "")
+            try:
+                df_ha = yf.download(symbol, period="1mo", interval="1h", progress=False, session=session)
+                if df_ha.empty or len(df_ha) < (required_red_candles + 5):
+                    continue
+
+                if isinstance(df_ha.columns, pd.MultiIndex):
+                    df_ha.columns = df_ha.columns.get_level_values(0)
+
+                df_ha.dropna(inplace=True)
+                df_ha.reset_index(inplace=True)
+
+                time_col_ha = 'Datetime' if 'Datetime' in df_ha.columns else 'index'
+                if df_ha[time_col_ha].dt.tz is None:
+                    df_ha[time_col_ha] = df_ha[time_col_ha].dt.tz_localize('UTC').dt.tz_convert('Asia/Kolkata')
+                else:
+                    df_ha[time_col_ha] = df_ha[time_col_ha].dt.tz_convert('Asia/Kolkata')
+
+                ha_open = []
+                ha_close = []
+
+                ha_o = (float(df_ha['Open'].iloc[0]) + float(df_ha['Close'].iloc[0])) / 2
+                ha_c = (
+                    float(df_ha['Open'].iloc[0])
+                    + float(df_ha['High'].iloc[0])
+                    + float(df_ha['Low'].iloc[0])
+                    + float(df_ha['Close'].iloc[0])
+                ) / 4
+                ha_open.append(ha_o)
+                ha_close.append(ha_c)
+
+                for i in range(1, len(df_ha)):
+                    ha_c = (
+                        float(df_ha['Open'].iloc[i])
+                        + float(df_ha['High'].iloc[i])
+                        + float(df_ha['Low'].iloc[i])
+                        + float(df_ha['Close'].iloc[i])
+                    ) / 4
+                    ha_o = (ha_open[i - 1] + ha_close[i - 1]) / 2
+                    ha_open.append(ha_o)
+                    ha_close.append(ha_c)
+
+                df_ha['HA_Open'] = ha_open
+                df_ha['HA_Close'] = ha_close
+                df_ha['HA_Red'] = df_ha['HA_Close'] < df_ha['HA_Open']
+                df_ha['Red_Streak_Count'] = df_ha['HA_Red'].rolling(window=required_red_candles).sum()
+
+                df_ha['Just_Date'] = df_ha[time_col_ha].dt.date
+                latest_date = df_ha['Just_Date'].iloc[-1]
+                today_ha_df = df_ha[df_ha['Just_Date'] == latest_date]
+
+                if (today_ha_df['Red_Streak_Count'] == required_red_candles).any():
+                    current_price = round(float(df_ha['Close'].iloc[-1]), 2)
+                    hit_rows = today_ha_df[today_ha_df['Red_Streak_Count'] == required_red_candles]
+                    trigger_time = hit_rows[time_col_ha].iloc[0]
+                    trigger_time_str = trigger_time.strftime("%Y-%m-%d %H:%M")
+                    sig_id = f"ha16_{clean_name}_{trigger_time_str}"
+
+                    if not any(item.get('id') == sig_id for item in daily_data_history):
+                        daily_data_history.insert(0, {
+                            "id": sig_id,
+                            "time": trigger_time_str,
+                            "symbol": clean_name,
+                            "price": current_price,
+                            "signal": "<span style='color:red;font-weight:bold;'>16 RED HA CANDLES (1h)</span>",
+                            "source": "ha_16_red_scanner"
+                        })
+                        new_signals_count += 1
+            except Exception:
+                continue
+
+    # -------------------------------------------------------------------------
     # SORTING LOGIC: Today's items first, then older ones
     # -------------------------------------------------------------------------
     today_items = [item for item in daily_data_history if item.get('time', '').startswith(today_str)]
     older_items = [item for item in daily_data_history if not item.get('time', '').startswith(today_str)]
-    
+
     today_items.sort(key=lambda x: x.get('time', ''), reverse=True)
     older_items.sort(key=lambda x: x.get('time', ''), reverse=True)
-    
+
     daily_data_history = today_items + older_items
 
-    while len(daily_data_history) > 500:
+    while len(daily_data_history) > 600:
         daily_data_history.pop()
 
     return jsonify({"status": "Scan Complete", "signals_added": new_signals_count})
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=10000)
