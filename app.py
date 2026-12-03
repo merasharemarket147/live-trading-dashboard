@@ -272,7 +272,7 @@ def run_scanner():
                 continue
 
     # -------------------------------------------------------------------------
-    # SCANNER 4: Heikin Ashi 16 Red Candles (Hourly)
+    # SCANNER 4: Heikin Ashi 16 Red Candles (Hourly - Last 5 Days)
     # -------------------------------------------------------------------------
     if stocks_list:
         required_red_candles = 16
@@ -325,26 +325,27 @@ def run_scanner():
                 df_ha['Red_Streak_Count'] = df_ha['HA_Red'].rolling(window=required_red_candles).sum()
 
                 df_ha['Just_Date'] = df_ha[time_col_ha].dt.date
-                latest_date = df_ha['Just_Date'].iloc[-1]
-                today_ha_df = df_ha[df_ha['Just_Date'] == latest_date]
+                last_5_dates = sorted(df_ha['Just_Date'].unique())[-5:]
+                last_5_ha_df = df_ha[df_ha['Just_Date'].isin(last_5_dates)]
 
-                if (today_ha_df['Red_Streak_Count'] == required_red_candles).any():
+                hit_rows = last_5_ha_df[last_5_ha_df['Red_Streak_Count'] == required_red_candles]
+                if not hit_rows.empty:
                     current_price = round(float(df_ha['Close'].iloc[-1]), 2)
-                    hit_rows = today_ha_df[today_ha_df['Red_Streak_Count'] == required_red_candles]
-                    trigger_time = hit_rows[time_col_ha].iloc[0]
-                    trigger_time_str = trigger_time.strftime("%Y-%m-%d %H:%M")
-                    sig_id = f"ha16_{clean_name}_{trigger_time_str}"
+                    for _, hit_row in hit_rows.iterrows():
+                        trigger_time = hit_row[time_col_ha]
+                        trigger_time_str = trigger_time.strftime("%Y-%m-%d %H:%M")
+                        sig_id = f"ha16_{clean_name}_{trigger_time_str}"
 
-                    if not any(item.get('id') == sig_id for item in daily_data_history):
-                        daily_data_history.insert(0, {
-                            "id": sig_id,
-                            "time": trigger_time_str,
-                            "symbol": clean_name,
-                            "price": current_price,
-                            "signal": "<span style='color:red;font-weight:bold;'>16 RED HA CANDLES (1h)</span>",
-                            "source": "ha_16_red_scanner"
-                        })
-                        new_signals_count += 1
+                        if not any(item.get('id') == sig_id for item in daily_data_history):
+                            daily_data_history.insert(0, {
+                                "id": sig_id,
+                                "time": trigger_time_str,
+                                "symbol": clean_name,
+                                "price": current_price,
+                                "signal": "<span style='color:red;font-weight:bold;'>16 RED HA CANDLES (1h)</span>",
+                                "source": "ha_16_red_scanner"
+                            })
+                            new_signals_count += 1
             except Exception:
                 continue
 
