@@ -272,15 +272,15 @@ def run_scanner():
                 continue
 
     # -------------------------------------------------------------------------
-    # SCANNER 4: Heikin Ashi >= 16 Red Candles Followed by First Green Candle
+    # SCANNER 4: Heikin Ashi 16 Red Candles (Hourly - Last 5 Days)
     # -------------------------------------------------------------------------
     if stocks_list:
-        min_red_candles = 16
+        required_red_candles = 16
         for symbol in stocks_list:
             clean_name = symbol.replace(".NS", "")
             try:
                 df_ha = yf.download(symbol, period="1mo", interval="1h", progress=False, session=session)
-                if df_ha.empty or len(df_ha) < (min_red_candles + 2):
+                if df_ha.empty or len(df_ha) < (required_red_candles + 5):
                     continue
 
                 if isinstance(df_ha.columns, pd.MultiIndex):
@@ -322,42 +322,27 @@ def run_scanner():
                 df_ha['HA_Open'] = ha_open
                 df_ha['HA_Close'] = ha_close
                 df_ha['HA_Red'] = df_ha['HA_Close'] < df_ha['HA_Open']
-                df_ha['HA_Green'] = df_ha['HA_Close'] > df_ha['HA_Open']
+                df_ha['Red_Streak_Count'] = df_ha['HA_Red'].rolling(window=required_red_candles).sum()
 
-                red_streak = 0
-                prev_red_streaks = []
-                for is_red in df_ha['HA_Red']:
-                    prev_red_streaks.append(red_streak)
-                    if is_red:
-                        red_streak += 1
-                    else:
-                        red_streak = 0
-
-                df_ha['Prev_Red_Streak'] = prev_red_streaks
                 df_ha['Just_Date'] = df_ha[time_col_ha].dt.date
                 last_5_dates = sorted(df_ha['Just_Date'].unique())[-5:]
+                last_5_ha_df = df_ha[df_ha['Just_Date'].isin(last_5_dates)]
 
-                reversal_rows = df_ha[
-                    (df_ha['Just_Date'].isin(last_5_dates))
-                    & (df_ha['Prev_Red_Streak'] >= min_red_candles)
-                    & (df_ha['HA_Green'])
-                ]
-
-                if not reversal_rows.empty:
-                    for _, rev_row in reversal_rows.iterrows():
-                        trigger_time = rev_row[time_col_ha]
+                hit_rows = last_5_ha_df[last_5_ha_df['Red_Streak_Count'] == required_red_candles]
+                if not hit_rows.empty:
+                    current_price = round(float(df_ha['Close'].iloc[-1]), 2)
+                    for _, hit_row in hit_rows.iterrows():
+                        trigger_time = hit_row[time_col_ha]
                         trigger_time_str = trigger_time.strftime("%Y-%m-%d %H:%M")
-                        streak_count = int(rev_row['Prev_Red_Streak'])
-                        rev_close_price = round(float(rev_row['Close']), 2)
-                        sig_id = f"ha16_green_{clean_name}_{trigger_time_str}"
+                        sig_id = f"ha16_{clean_name}_{trigger_time_str}"
 
                         if not any(item.get('id') == sig_id for item in daily_data_history):
                             daily_data_history.insert(0, {
                                 "id": sig_id,
                                 "time": trigger_time_str,
                                 "symbol": clean_name,
-                                "price": rev_close_price,
-                                "signal": f"<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER {streak_count} RED HA (1h)</span>",
+                                "price": current_price,
+                                "signal": "<span style='color:red;font-weight:bold;'>16 RED HA CANDLES (1h)</span>",
                                 "source": "ha_16_red_scanner"
                             })
                             new_signals_count += 1
