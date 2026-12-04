@@ -201,18 +201,17 @@ def run_scanner():
                 continue
 
     # -------------------------------------------------------------------------
-    # SCANNER 3: Hourly RSI (<= 20 Oversold / >= 80 Overbought)
+    # SCANNER 3: Hourly RSI (<= 20 Oversold / >= 80 Overbought - Last 5 Days)
     # -------------------------------------------------------------------------
     if stocks_list:
         rsi_lower = 20.0
         rsi_upper = 80.0
-        lookback_candles = 14
 
         for symbol in stocks_list:
             clean_name = symbol.replace(".NS", "")
             try:
                 df_rsi = yf.download(symbol, period="3mo", interval="1h", progress=False, session=session)
-                if df_rsi.empty or len(df_rsi) < lookback_candles + 50:
+                if df_rsi.empty or len(df_rsi) < 60:
                     continue
 
                 if isinstance(df_rsi.columns, pd.MultiIndex):
@@ -228,10 +227,12 @@ def run_scanner():
                     df_rsi[time_col_rsi] = df_rsi[time_col_rsi].dt.tz_convert('Asia/Kolkata')
 
                 df_rsi['RSI'] = calculate_rsi_tv(df_rsi['Close'], 14)
-                last_n_candles = df_rsi.tail(lookback_candles)
+                df_rsi['Just_Date'] = df_rsi[time_col_rsi].dt.date
+                last_5_dates = sorted(df_rsi['Just_Date'].unique())[-5:]
+                last_5_days_df = df_rsi[df_rsi['Just_Date'].isin(last_5_dates)]
 
-                oversold_candles = last_n_candles[last_n_candles['RSI'] <= rsi_lower]
-                overbought_candles = last_n_candles[last_n_candles['RSI'] >= rsi_upper]
+                oversold_candles = last_5_days_df[last_5_days_df['RSI'] <= rsi_lower]
+                overbought_candles = last_5_days_df[last_5_days_df['RSI'] >= rsi_upper]
 
                 current_price = round(float(df_rsi['Close'].iloc[-1]), 2)
 
