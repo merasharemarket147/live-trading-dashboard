@@ -1,0 +1,25 @@
+name: Market Scanner
+on:
+  workflow_dispatch:  # Manual button ke liye
+  schedule:
+    - cron: '*/15 3-10 * * 1-5'  # Mon-Fri 9:00 AM se 3:30 PM IST tak har 15 min mein
+
+permissions:
+  contents: write
+
+jobs:
+  run-scanner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance pandas pytz
+      - run: python scanner.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data.json
+          git commit -m "Update scan data" || exit 0
+          git push
