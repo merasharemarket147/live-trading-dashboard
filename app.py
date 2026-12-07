@@ -6,7 +6,6 @@ import yfinance as yf
 import pandas as pd
 import pytz
 import os
-import requests
 import warnings
 
 warnings.filterwarnings('ignore')
@@ -19,14 +18,9 @@ tz = pytz.timezone('Asia/Kolkata')
 scan_lock = threading.Lock()
 is_scanning = False
 last_scan_completed_ts = 0
-SCAN_COOLDOWN_SEC = 600  # 10 minutes cooldown
-CHUNK_SIZE = 30          # 270 stocks ke liye safe chunk size
-CHUNK_PAUSE_SEC = 2.0    # Har chunk ke beech pause
-
-session = requests.Session()
-session.headers.update({
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-})
+SCAN_COOLDOWN_SEC = 300  # 5 minutes cooldown
+CHUNK_SIZE = 15          # Chota chunk taaki rate-limit na ho
+CHUNK_PAUSE_SEC = 5.0    # Har chunk ke beech 5 sec pause
 
 
 def calculate_rsi_tv(series, period=14):
@@ -67,14 +61,14 @@ def extract_symbol_df(batch_df, symbol):
 
 def download_chunk_safe(symbols_chunk, period, interval):
     try:
+        # session=session hata diya hai taaki yfinance ka native curl_cffi anti-block kaam kare
         return yf.download(
             symbols_chunk,
             period=period,
             interval=interval,
             group_by="ticker",
             threads=False,
-            progress=False,
-            session=session
+            progress=False
         )
     except Exception:
         return pd.DataFrame()
@@ -105,10 +99,8 @@ def execute_all_scanners():
         required_red_candles = 16
 
         for chunk in chunk_list(stocks_list, CHUNK_SIZE):
+            # Sirf 2 batch calls per chunk (15m aur 1h)
             batch_15m = download_chunk_safe(chunk, period="5d", interval="15m")
-            time.sleep(CHUNK_PAUSE_SEC)
-
-            batch_1h_5d = download_chunk_safe(chunk, period="5d", interval="1h")
             time.sleep(CHUNK_PAUSE_SEC)
 
             batch_1h_3mo = download_chunk_safe(chunk, period="3mo", interval="1h")
@@ -173,64 +165,7 @@ def execute_all_scanners():
                     pass
 
                 # -------------------------------------------------------------
-                # SCANNER 2: Hourly (1h) 1.5% Wick Reversal
-                # -------------------------------------------------------------
-                try:
-                    df_1h = extract_symbol_df(batch_1h_5d, symbol)
-                    if not df_1h.empty:
-                        time_col_1h = 'Datetime' if 'Datetime' in df_1h.columns else df_1h.columns[0]
-                        df_1h[time_col_1h] = pd.to_datetime(df_1h[time_col_1h])
-                        if df_1h[time_col_1h].dt.tz is None:
-                            df_1h[time_col_1h] = df_1h[time_col_1h].dt.tz_localize('UTC').dt.tz_convert('Asia/Kolkata')
-                        else:
-                            df_1h[time_col_1h] = df_1h[time_col_1h].dt.tz_convert('Asia/Kolkata')
-
-                        df_1h['Just_Date'] = df_1h[time_col_1h].dt.date
-                        today_1h = df_1h[df_1h['Just_Date'] == today_filter_date].copy()
-
-                        if not today_1h.empty and float(today_1h['Close'].iloc[-1]) >= 100:
-                            today_1h['Max_OC'] = today_1h[['Open', 'Close']].max(axis=1)
-                            today_1h['Min_OC'] = today_1h[['Open', 'Close']].min(axis=1)
-                            today_1h['Upper_Wick'] = today_1h['High'] - today_1h['Max_OC']
-                            today_1h['Lower_Wick'] = today_1h['Min_OC'] - today_1h['Low']
-                            today_1h['Upper_Wick_Pct'] = (today_1h['Upper_Wick'] / today_1h['Close']) * 100
-                            today_1h['Lower_Wick_Pct'] = (today_1h['Lower_Wick'] / today_1h['Close']) * 100
-
-                            buy_signals_1h = today_1h[today_1h['Lower_Wick_Pct'] >= wick_threshold_1h]
-                            sell_signals_1h = today_1h[today_1h['Upper_Wick_Pct'] >= wick_threshold_1h]
-
-                            for _, row in buy_signals_1h.iterrows():
-                                candle_time = row[time_col_1h].strftime("%Y-%m-%d %H:%M")
-                                wick_pct = round(float(row['Lower_Wick_Pct']), 2)
-                                sig_id = f"1h_{clean_name}_{candle_time}_BUY"
-                                if not any(item.get('id') == sig_id for item in daily_data_history):
-                                    daily_data_history.insert(0, {
-                                        "id": sig_id,
-                                        "time": candle_time,
-                                        "symbol": clean_name,
-                                        "price": round(float(row['Close']), 2),
-                                        "signal": f"<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick {wick_pct}%)</span>",
-                                        "source": "hourly_wick_scanner"
-                                    })
-
-                            for _, row in sell_signals_1h.iterrows():
-                                candle_time = row[time_col_1h].strftime("%Y-%m-%d %H:%M")
-                                wick_pct = round(float(row['Upper_Wick_Pct']), 2)
-                                sig_id = f"1h_{clean_name}_{candle_time}_SELL"
-                                if not any(item.get('id') == sig_id for item in daily_data_history):
-                                    daily_data_history.insert(0, {
-                                        "id": sig_id,
-                                        "time": candle_time,
-                                        "symbol": clean_name,
-                                        "price": round(float(row['Close']), 2),
-                                        "signal": f"<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick {wick_pct}%)</span>",
-                                        "source": "hourly_wick_scanner"
-                                    })
-                except Exception:
-                    pass
-
-                # -------------------------------------------------------------
-                # SCANNER 3 & 4 (Sharing batch_1h_3mo)
+                # SCANNERS 2, 3 & 4 (Sharing single batch_1h_3mo)
                 # -------------------------------------------------------------
                 try:
                     df_base = extract_symbol_df(batch_1h_3mo, symbol)
@@ -247,6 +182,47 @@ def execute_all_scanners():
                     df_base['Just_Date'] = df_base[time_col].dt.date
                     last_5_dates = sorted(df_base['Just_Date'].unique())[-5:]
                     current_price = round(float(df_base['Close'].iloc[-1]), 2)
+
+                    # --- SCANNER 2: Hourly (1h) 1.5% Wick Reversal (Today) ---
+                    today_1h = df_base[df_base['Just_Date'] == today_filter_date].copy()
+                    if not today_1h.empty and current_price >= 100:
+                        today_1h['Max_OC'] = today_1h[['Open', 'Close']].max(axis=1)
+                        today_1h['Min_OC'] = today_1h[['Open', 'Close']].min(axis=1)
+                        today_1h['Upper_Wick'] = today_1h['High'] - today_1h['Max_OC']
+                        today_1h['Lower_Wick'] = today_1h['Min_OC'] - today_1h['Low']
+                        today_1h['Upper_Wick_Pct'] = (today_1h['Upper_Wick'] / today_1h['Close']) * 100
+                        today_1h['Lower_Wick_Pct'] = (today_1h['Lower_Wick'] / today_1h['Close']) * 100
+
+                        buy_signals_1h = today_1h[today_1h['Lower_Wick_Pct'] >= wick_threshold_1h]
+                        sell_signals_1h = today_1h[today_1h['Upper_Wick_Pct'] >= wick_threshold_1h]
+
+                        for _, row in buy_signals_1h.iterrows():
+                            candle_time = row[time_col].strftime("%Y-%m-%d %H:%M")
+                            wick_pct = round(float(row['Lower_Wick_Pct']), 2)
+                            sig_id = f"1h_{clean_name}_{candle_time}_BUY"
+                            if not any(item.get('id') == sig_id for item in daily_data_history):
+                                daily_data_history.insert(0, {
+                                    "id": sig_id,
+                                    "time": candle_time,
+                                    "symbol": clean_name,
+                                    "price": round(float(row['Close']), 2),
+                                    "signal": f"<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick {wick_pct}%)</span>",
+                                    "source": "hourly_wick_scanner"
+                                })
+
+                        for _, row in sell_signals_1h.iterrows():
+                            candle_time = row[time_col].strftime("%Y-%m-%d %H:%M")
+                            wick_pct = round(float(row['Upper_Wick_Pct']), 2)
+                            sig_id = f"1h_{clean_name}_{candle_time}_SELL"
+                            if not any(item.get('id') == sig_id for item in daily_data_history):
+                                daily_data_history.insert(0, {
+                                    "id": sig_id,
+                                    "time": candle_time,
+                                    "symbol": clean_name,
+                                    "price": round(float(row['Close']), 2),
+                                    "signal": f"<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick {wick_pct}%)</span>",
+                                    "source": "hourly_wick_scanner"
+                                })
 
                     # --- SCANNER 3: Hourly RSI (<= 20 / >= 80 - Last 5 Days) ---
                     df_rsi = df_base.copy()
@@ -371,7 +347,7 @@ def run_scanner():
             return jsonify({"status": "Already Scanning", "signals_added": 0}), 202
         if now_ts - last_scan_completed_ts < SCAN_COOLDOWN_SEC:
             return jsonify({
-                "status": "Skipped (Cooldown Active)",
+                "status": "Cooldown Active",
                 "signals_added": 0,
                 "retry_after_sec": int(SCAN_COOLDOWN_SEC - (now_ts - last_scan_completed_ts))
             }), 200
