@@ -1,5 +1,45 @@
 [
   {
+    "id": "ha16_green_VMM_2026-12-07 14:15",
+    "time": "2026-12-07 14:15",
+    "symbol": "VMM",
+    "price": 88.45,
+    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 33 RED HA (1h)</span>",
+    "source": "ha_16_red_scanner"
+  },
+  {
+    "id": "rsi_ob_COFORGE_2026-12-07 14:15",
+    "time": "2026-12-07 14:15",
+    "symbol": "COFORGE",
+    "price": 2244.1,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 81.37</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_ob_LAURUSLABS_2026-12-07 13:15",
+    "time": "2026-12-07 13:15",
+    "symbol": "LAURUSLABS",
+    "price": 2758.0,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 84.79</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_os_HDBFS_2026-12-07 13:15",
+    "time": "2026-12-07 13:15",
+    "symbol": "HDBFS",
+    "price": 502.95,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 11.59</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "ha16_green_AIAENG_2026-12-07 13:15",
+    "time": "2026-12-07 13:15",
+    "symbol": "AIAENG",
+    "price": 3179.3,
+    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 18 RED HA (1h)</span>",
+    "source": "ha_16_red_scanner"
+  },
+  {
     "id": "15m_BAJAJHLDNG_2026-12-07 12:30_SELL_WICK",
     "time": "2026-12-07 12:30",
     "symbol": "BAJAJHLDNG",
