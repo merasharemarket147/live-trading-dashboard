@@ -1,5 +1,45 @@
 [
   {
+    "id": "rsi_ob_COFORGE_2026-12-07 15:15",
+    "time": "2026-12-07 15:15",
+    "symbol": "COFORGE",
+    "price": 2249.0,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 81.7</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "ha16_green_ASTRAL_2026-12-07 15:15",
+    "time": "2026-12-07 15:15",
+    "symbol": "ASTRAL",
+    "price": 1221.8,
+    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 17 RED HA (1h)</span>",
+    "source": "ha_16_red_scanner"
+  },
+  {
+    "id": "15m_SUNDARMFIN_2026-12-07 15:00_SELL_WICK",
+    "time": "2026-12-07 15:00",
+    "symbol": "SUNDARMFIN",
+    "price": 4117.3,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.03%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_PATANJALI_2026-12-07 14:45_SELL_WICK",
+    "time": "2026-12-07 14:45",
+    "symbol": "PATANJALI",
+    "price": 396.75,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.01%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "rsi_os_HDBFS_2026-12-07 14:15",
+    "time": "2026-12-07 14:15",
+    "symbol": "HDBFS",
+    "price": 502.0,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 11.12</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
     "id": "ha16_green_VMM_2026-12-07 14:15",
     "time": "2026-12-07 14:15",
     "symbol": "VMM",
