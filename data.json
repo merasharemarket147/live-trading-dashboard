@@ -1,5 +1,37 @@
 [
   {
+    "id": "15m_WELCORP_2026-12-08 12:15_SELL_WICK",
+    "time": "2026-12-08 12:15",
+    "symbol": "WELCORP",
+    "price": 2378.3,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.31%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "rsi_ob_COFORGE_2026-12-08 12:15",
+    "time": "2026-12-08 12:15",
+    "symbol": "COFORGE",
+    "price": 2270.8,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 81.74</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "15m_ADANIPOWER_2026-12-08 11:30_BUY_WICK",
+    "time": "2026-12-08 11:30",
+    "symbol": "ADANIPOWER",
+    "price": 185.3,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.44%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_ADANIGREEN_2026-12-08 11:30_BUY_WICK",
+    "time": "2026-12-08 11:30",
+    "symbol": "ADANIGREEN",
+    "price": 1198.6,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.16%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
     "id": "rsi_ob_INFY_2026-12-08 11:15",
     "time": "2026-12-08 11:15",
     "symbol": "INFY",
@@ -29,6 +61,14 @@
     "symbol": "BHARATFORG",
     "price": 2026.2,
     "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 86.32</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_ob_INFY_2026-12-08 10:15",
+    "time": "2026-12-08 10:15",
+    "symbol": "INFY",
+    "price": 1254.0,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 83.55</span>",
     "source": "rsi_hourly_scanner"
   },
   {
