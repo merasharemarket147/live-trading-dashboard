@@ -1,5 +1,37 @@
 [
   {
+    "id": "15m_PIIND_2026-12-08 14:45_SELL_WICK",
+    "time": "2026-12-08 14:45",
+    "symbol": "PIIND",
+    "price": 1657.9,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.03%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_ANTHEM_2026-12-08 14:45_BUY_WICK",
+    "time": "2026-12-08 14:45",
+    "symbol": "ANTHEM",
+    "price": 1021.3,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.51%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "1h_UPL_2026-12-08 14:15_BUY",
+    "time": "2026-12-08 14:15",
+    "symbol": "UPL",
+    "price": 562.25,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick 1.62%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "1h_ANTHEM_2026-12-08 14:15_BUY",
+    "time": "2026-12-08 14:15",
+    "symbol": "ANTHEM",
+    "price": 1019.8,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick 1.75%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
     "id": "rsi_ob_TITAN_2026-12-08 12:15",
     "time": "2026-12-08 12:15",
     "symbol": "TITAN",
