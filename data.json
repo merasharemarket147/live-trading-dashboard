@@ -1,5 +1,21 @@
 [
   {
+    "id": "15m_ZYDUSLIFE_2026-12-08 15:15_BUY_WICK",
+    "time": "2026-12-08 15:15",
+    "symbol": "ZYDUSLIFE",
+    "price": 1208.8,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.06%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_TATAINVEST_2026-12-08 15:15_BUY_WICK",
+    "time": "2026-12-08 15:15",
+    "symbol": "TATAINVEST",
+    "price": 633.7,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.1%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
     "id": "15m_PIIND_2026-12-08 14:45_SELL_WICK",
     "time": "2026-12-08 14:45",
     "symbol": "PIIND",
