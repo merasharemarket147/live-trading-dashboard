@@ -1,5 +1,13 @@
 [
   {
+    "id": "rsi_ob_TITAN_2026-12-08 12:15",
+    "time": "2026-12-08 12:15",
+    "symbol": "TITAN",
+    "price": 4816.2,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 80.44</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
     "id": "15m_WELCORP_2026-12-08 12:15_SELL_WICK",
     "time": "2026-12-08 12:15",
     "symbol": "WELCORP",
