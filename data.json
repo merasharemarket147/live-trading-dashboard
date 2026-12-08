@@ -1,5 +1,37 @@
 [
   {
+    "id": "rsi_ob_INFY_2026-12-08 11:15",
+    "time": "2026-12-08 11:15",
+    "symbol": "INFY",
+    "price": 1258.7,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 84.11</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_ob_HCLTECH_2026-12-08 11:15",
+    "time": "2026-12-08 11:15",
+    "symbol": "HCLTECH",
+    "price": 1556.8,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 84.23</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_ob_COFORGE_2026-12-08 11:15",
+    "time": "2026-12-08 11:15",
+    "symbol": "COFORGE",
+    "price": 2272.4,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 81.86</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_ob_BHARATFORG_2026-12-08 11:15",
+    "time": "2026-12-08 11:15",
+    "symbol": "BHARATFORG",
+    "price": 2026.2,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 86.32</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
     "id": "rsi_ob_HCLTECH_2026-12-08 10:15",
     "time": "2026-12-08 10:15",
     "symbol": "HCLTECH",
