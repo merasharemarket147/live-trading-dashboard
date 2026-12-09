@@ -1,5 +1,21 @@
 [
   {
+    "id": "15m_ESCORTS_2026-12-09 15:15_SELL_WICK",
+    "time": "2026-12-09 15:15",
+    "symbol": "ESCORTS",
+    "price": 2563.8,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.25%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_ENDURANCE_2026-12-09 15:15_SELL_WICK",
+    "time": "2026-12-09 15:15",
+    "symbol": "ENDURANCE",
+    "price": 2654.1,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.16%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
     "id": "15m_PWL_2026-12-09 14:45_SELL_WICK",
     "time": "2026-12-09 14:45",
     "symbol": "PWL",
