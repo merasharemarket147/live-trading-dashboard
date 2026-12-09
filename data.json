@@ -1,5 +1,37 @@
 [
   {
+    "id": "15m_PWL_2026-12-09 14:45_SELL_WICK",
+    "time": "2026-12-09 14:45",
+    "symbol": "PWL",
+    "price": 147.21,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.06%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "rsi_ob_NAUKRI_2026-12-09 14:15",
+    "time": "2026-12-09 14:15",
+    "symbol": "NAUKRI",
+    "price": 1299.0,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 81.03</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_os_BERGEPAINT_2026-12-09 14:15",
+    "time": "2026-12-09 14:15",
+    "symbol": "BERGEPAINT",
+    "price": 446.55,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 15.46</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "15m_NAUKRI_2026-12-09 13:45_SELL_WICK",
+    "time": "2026-12-09 13:45",
+    "symbol": "NAUKRI",
+    "price": 1292.2,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.05%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
     "id": "rsi_os_BERGEPAINT_2026-12-09 13:15",
     "time": "2026-12-09 13:15",
     "symbol": "BERGEPAINT",
