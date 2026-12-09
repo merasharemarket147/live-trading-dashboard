@@ -1,5 +1,45 @@
 [
   {
+    "id": "rsi_os_BERGEPAINT_2026-12-09 13:15",
+    "time": "2026-12-09 13:15",
+    "symbol": "BERGEPAINT",
+    "price": 448.45,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 19.08</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "15m_KPITTECH_2026-12-09 13:00_SELL_WICK",
+    "time": "2026-12-09 13:00",
+    "symbol": "KPITTECH",
+    "price": 591.6,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.24%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "rsi_ob_PWL_2026-12-09 12:15",
+    "time": "2026-12-09 12:15",
+    "symbol": "PWL",
+    "price": 149.04,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 84.72</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "1h_POLICYBZR_2026-12-09 12:15_SELL",
+    "time": "2026-12-09 12:15",
+    "symbol": "POLICYBZR",
+    "price": 1221.0,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 2.1%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "rsi_os_ABSLAMC_2026-12-09 11:15",
+    "time": "2026-12-09 11:15",
+    "symbol": "ABSLAMC",
+    "price": 870.8,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 18.88</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
     "id": "rsi_ob_YESBANK_2026-12-09 10:15",
     "time": "2026-12-09 10:15",
     "symbol": "YESBANK",
