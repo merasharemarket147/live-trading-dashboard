@@ -1,5 +1,53 @@
 [
   {
+    "id": "rsi_os_SUPREMEIND_2026-12-10 14:15",
+    "time": "2026-12-10 14:15",
+    "symbol": "SUPREMEIND",
+    "price": 3053.2,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 18.46</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_os_VMM_2026-12-10 13:15",
+    "time": "2026-12-10 13:15",
+    "symbol": "VMM",
+    "price": 84.33,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 18.03</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "15m_TMPV_2026-12-10 12:30_SELL_WICK",
+    "time": "2026-12-10 12:30",
+    "symbol": "TMPV",
+    "price": 260.85,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.02%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "1h_SWIGGY_2026-12-10 12:15_SELL",
+    "time": "2026-12-10 12:15",
+    "symbol": "SWIGGY",
+    "price": 192.65,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 1.94%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "rsi_ob_CENTRALBK_2026-12-10 12:15",
+    "time": "2026-12-10 12:15",
+    "symbol": "CENTRALBK",
+    "price": 35.86,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 82.99</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_ob_IOB_2026-12-10 11:15",
+    "time": "2026-12-10 11:15",
+    "symbol": "IOB",
+    "price": 31.82,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 81.32</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
     "id": "rsi_ob_CENTRALBK_2026-12-10 11:15",
     "time": "2026-12-10 11:15",
     "symbol": "CENTRALBK",
