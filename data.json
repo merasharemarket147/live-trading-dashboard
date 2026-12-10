@@ -1,5 +1,21 @@
 [
   {
+    "id": "rsi_ob_CENTRALBK_2026-12-10 11:15",
+    "time": "2026-12-10 11:15",
+    "symbol": "CENTRALBK",
+    "price": 35.72,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 80.36</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "15m_ITCHOTELS_2026-12-10 11:00_SELL_WICK",
+    "time": "2026-12-10 11:00",
+    "symbol": "ITCHOTELS",
+    "price": 204.51,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.01%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
     "id": "15m_RVNL_2026-12-10 09:30_SELL_WICK",
     "time": "2026-12-10 09:30",
     "symbol": "RVNL",
@@ -14,6 +30,30 @@
     "price": 121.06,
     "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.44%)</span>",
     "source": "scanner_15m_wick"
+  },
+  {
+    "id": "1h_SOLARINDS_2026-12-10 09:15_SELL",
+    "time": "2026-12-10 09:15",
+    "symbol": "SOLARINDS",
+    "price": 20400.0,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 1.76%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "1h_POONAWALLA_2026-12-10 09:15_BUY",
+    "time": "2026-12-10 09:15",
+    "symbol": "POONAWALLA",
+    "price": 499.5,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick 1.76%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "1h_COCHINSHIP_2026-12-10 09:15_SELL",
+    "time": "2026-12-10 09:15",
+    "symbol": "COCHINSHIP",
+    "price": 1147.9,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 1.61%)</span>",
+    "source": "hourly_wick_scanner"
   },
   {
     "id": "15m_UPL_2026-12-10 09:15_SELL_WICK",
