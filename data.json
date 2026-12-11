@@ -1,5 +1,53 @@
 [
   {
+    "id": "rsi_os_PIIND_2026-12-11 15:15",
+    "time": "2026-12-11 15:15",
+    "symbol": "PIIND",
+    "price": 1348.1,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 9.26</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "1h_PATANJALI_2026-12-11 15:15_SELL",
+    "time": "2026-12-11 15:15",
+    "symbol": "PATANJALI",
+    "price": 334.4,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 3.04%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "15m_PATANJALI_2026-12-11 15:15_SELL_WICK",
+    "time": "2026-12-11 15:15",
+    "symbol": "PATANJALI",
+    "price": 334.4,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 3.04%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_NH_2026-12-11 15:15_BUY_WICK",
+    "time": "2026-12-11 15:15",
+    "symbol": "NH",
+    "price": 2104.9,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.19%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "rsi_os_PATANJALI_2026-12-11 14:15",
+    "time": "2026-12-11 14:15",
+    "symbol": "PATANJALI",
+    "price": 334.4,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 4.92</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "ha16_green_AIIL_2026-12-11 13:15",
+    "time": "2026-12-11 13:15",
+    "symbol": "AIIL",
+    "price": 534.85,
+    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 26 RED HA (1h)</span>",
+    "source": "ha_16_red_scanner"
+  },
+  {
     "id": "ha16_green_SUPREMEIND_2026-12-11 13:15",
     "time": "2026-12-11 13:15",
     "symbol": "SUPREMEIND",
