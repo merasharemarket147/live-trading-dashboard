@@ -1,5 +1,13 @@
 [
   {
+    "id": "15m_NIACL_2026-12-11 15:15_SELL_WICK",
+    "time": "2026-12-11 15:15",
+    "symbol": "NIACL",
+    "price": 145.87,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.19%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
     "id": "rsi_os_PIIND_2026-12-11 15:15",
     "time": "2026-12-11 15:15",
     "symbol": "PIIND",
