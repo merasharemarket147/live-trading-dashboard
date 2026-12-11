@@ -1,5 +1,93 @@
 [
   {
+    "id": "rsi_ob_SWIGGY_2026-12-11 11:15",
+    "time": "2026-12-11 11:15",
+    "symbol": "SWIGGY",
+    "price": 213.39,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 82.59</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_os_PATANJALI_2026-12-11 11:15",
+    "time": "2026-12-11 11:15",
+    "symbol": "PATANJALI",
+    "price": 384.0,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 19.44</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_os_MRPL_2026-12-11 11:15",
+    "time": "2026-12-11 11:15",
+    "symbol": "MRPL",
+    "price": 156.39,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 16.94</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_os_IREDA_2026-12-11 11:15",
+    "time": "2026-12-11 11:15",
+    "symbol": "IREDA",
+    "price": 118.16,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 19.48</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_os_WELCORP_2026-12-11 10:15",
+    "time": "2026-12-11 10:15",
+    "symbol": "WELCORP",
+    "price": 2210.0,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 18.34</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "rsi_os_VMM_2026-12-11 10:15",
+    "time": "2026-12-11 10:15",
+    "symbol": "VMM",
+    "price": 82.93,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 12.22</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "ha16_green_IRCTC_2026-12-11 10:15",
+    "time": "2026-12-11 10:15",
+    "symbol": "IRCTC",
+    "price": 439.0,
+    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 17 RED HA (1h)</span>",
+    "source": "ha_16_red_scanner"
+  },
+  {
+    "id": "rsi_os_GODFRYPHLP_2026-12-11 10:15",
+    "time": "2026-12-11 10:15",
+    "symbol": "GODFRYPHLP",
+    "price": 1710.7,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 17.29</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "1h_MAXHEALTH_2026-12-11 09:15_SELL",
+    "time": "2026-12-11 09:15",
+    "symbol": "MAXHEALTH",
+    "price": 1074.4,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 1.55%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "rsi_os_AIIL_2026-12-11 09:15",
+    "time": "2026-12-11 09:15",
+    "symbol": "AIIL",
+    "price": 534.6,
+    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 18.34</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "1h_AIAENG_2026-12-11 09:15_BUY",
+    "time": "2026-12-11 09:15",
+    "symbol": "AIAENG",
+    "price": 3143.0,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick 1.51%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
     "id": "rsi_os_WELCORP_2026-12-11 09:15",
     "time": "2026-12-11 09:15",
     "symbol": "WELCORP",
