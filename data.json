@@ -1,5 +1,53 @@
 [
   {
+    "id": "rsi_ob_GLENMARK_2026-12-17 15:15",
+    "time": "2026-12-17 15:15",
+    "symbol": "GLENMARK",
+    "price": 3300.0,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 87.38</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "15m_ESCORTS_2026-12-17 15:15_SELL_WICK",
+    "time": "2026-12-17 15:15",
+    "symbol": "ESCORTS",
+    "price": 2445.0,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.02%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "rsi_ob_BHEL_2026-12-17 15:15",
+    "time": "2026-12-17 15:15",
+    "symbol": "BHEL",
+    "price": 455.35,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 81.56</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "1h_3MINDIA_2026-12-17 15:15_BUY",
+    "time": "2026-12-17 15:15",
+    "symbol": "3MINDIA",
+    "price": 27720.0,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick 1.7%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "15m_3MINDIA_2026-12-17 15:15_BUY_WICK",
+    "time": "2026-12-17 15:15",
+    "symbol": "3MINDIA",
+    "price": 27720.0,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.7%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_NIACL_2026-12-17 15:00_SELL_WICK",
+    "time": "2026-12-17 15:00",
+    "symbol": "NIACL",
+    "price": 139.39,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.41%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
     "id": "15m_PATANJALI_2026-12-17 14:30_SELL_WICK",
     "time": "2026-12-17 14:30",
     "symbol": "PATANJALI",
