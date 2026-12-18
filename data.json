@@ -1,5 +1,149 @@
 [
   {
+    "id": "15m_SUNDARMFIN_2026-12-18 15:15_BUY_WICK",
+    "time": "2026-12-18 15:15",
+    "symbol": "SUNDARMFIN",
+    "price": 4190.9,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.28%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "rsi_ob_LUPIN_2026-12-18 15:15",
+    "time": "2026-12-18 15:15",
+    "symbol": "LUPIN",
+    "price": 2265.0,
+    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 82.86</span>",
+    "source": "rsi_hourly_scanner"
+  },
+  {
+    "id": "1h_LLOYDSME_2026-12-18 15:15_SELL",
+    "time": "2026-12-18 15:15",
+    "symbol": "LLOYDSME",
+    "price": 1551.2,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 1.63%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "15m_LLOYDSME_2026-12-18 15:15_SELL_WICK",
+    "time": "2026-12-18 15:15",
+    "symbol": "LLOYDSME",
+    "price": 1551.2,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.63%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_LINDEINDIA_2026-12-18 15:15_SELL_WICK",
+    "time": "2026-12-18 15:15",
+    "symbol": "LINDEINDIA",
+    "price": 6252.0,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.26%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "ha16_green_HYUNDAI_2026-12-18 15:15",
+    "time": "2026-12-18 15:15",
+    "symbol": "HYUNDAI",
+    "price": 1890.0,
+    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 20 RED HA (1h)</span>",
+    "source": "ha_16_red_scanner"
+  },
+  {
+    "id": "15m_EMCURE_2026-12-18 15:15_SELL_WICK",
+    "time": "2026-12-18 15:15",
+    "symbol": "EMCURE",
+    "price": 2324.8,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.45%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "1h_ASTERDM_2026-12-18 15:15_SELL",
+    "time": "2026-12-18 15:15",
+    "symbol": "ASTERDM",
+    "price": 880.0,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 2.35%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "15m_ASTERDM_2026-12-18 15:15_SELL_WICK",
+    "time": "2026-12-18 15:15",
+    "symbol": "ASTERDM",
+    "price": 880.0,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 2.35%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_PWL_2026-12-18 15:00_SELL_WICK",
+    "time": "2026-12-18 15:00",
+    "symbol": "PWL",
+    "price": 144.13,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.14%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_NIACL_2026-12-18 15:00_SELL_WICK",
+    "time": "2026-12-18 15:00",
+    "symbol": "NIACL",
+    "price": 143.3,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.03%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_LLOYDSME_2026-12-18 15:00_BUY_WICK",
+    "time": "2026-12-18 15:00",
+    "symbol": "LLOYDSME",
+    "price": 1555.9,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.86%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_CHOLAHLDNG_2026-12-18 15:00_SELL_WICK",
+    "time": "2026-12-18 15:00",
+    "symbol": "CHOLAHLDNG",
+    "price": 1425.0,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.08%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_ASTERDM_2026-12-18 15:00_BUY_WICK",
+    "time": "2026-12-18 15:00",
+    "symbol": "ASTERDM",
+    "price": 879.75,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.88%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_NLCINDIA_2026-12-18 14:45_BUY_WICK",
+    "time": "2026-12-18 14:45",
+    "symbol": "NLCINDIA",
+    "price": 229.0,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.64%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_CHOLAHLDNG_2026-12-18 14:30_SELL_WICK",
+    "time": "2026-12-18 14:30",
+    "symbol": "CHOLAHLDNG",
+    "price": 1419.0,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.09%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "1h_LLOYDSME_2026-12-18 14:15_BUY",
+    "time": "2026-12-18 14:15",
+    "symbol": "LLOYDSME",
+    "price": 1555.9,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick 1.86%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
+    "id": "1h_ASTERDM_2026-12-18 14:15_BUY",
+    "time": "2026-12-18 14:15",
+    "symbol": "ASTERDM",
+    "price": 879.75,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY (1h Lower Wick 1.88%)</span>",
+    "source": "hourly_wick_scanner"
+  },
+  {
     "id": "rsi_os_WAAREEENER_2026-12-18 14:15",
     "time": "2026-12-18 14:15",
     "symbol": "WAAREEENER",
@@ -4654,149 +4798,5 @@
     "price": 124.31,
     "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 20 RED HA (1h)</span>",
     "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "ha16_green_GODFRYPHLP_2026-12-04 09:15",
-    "time": "2026-12-04 09:15",
-    "symbol": "GODFRYPHLP",
-    "price": 1762.1,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 21 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "rsi_ob_DIVISLAB_2026-12-04 09:15",
-    "time": "2026-12-04 09:15",
-    "symbol": "DIVISLAB",
-    "price": 12779.0,
-    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 82.43</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "ha16_green_PWL_2026-12-03 14:15",
-    "time": "2026-12-03 14:15",
-    "symbol": "PWL",
-    "price": 138.94,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 16 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "ha16_green_IRCTC_2026-12-03 14:15",
-    "time": "2026-12-03 14:15",
-    "symbol": "IRCTC",
-    "price": 442.85,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 16 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "ha16_green_GODIGIT_2026-12-03 14:15",
-    "time": "2026-12-03 14:15",
-    "symbol": "GODIGIT",
-    "price": 243.0,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 20 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "rsi_ob_GLAXO_2026-12-03 14:15",
-    "time": "2026-12-03 14:15",
-    "symbol": "GLAXO",
-    "price": 2996.1,
-    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 81.64</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "ha16_green_BRITANNIA_2026-12-03 14:15",
-    "time": "2026-12-03 14:15",
-    "symbol": "BRITANNIA",
-    "price": 4830.0,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 17 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "rsi_ob_KAYNES_2026-12-03 13:15",
-    "time": "2026-12-03 13:15",
-    "symbol": "KAYNES",
-    "price": 2720.1,
-    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 81.38</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "ha16_green_ACC_2026-12-03 13:15",
-    "time": "2026-12-03 13:15",
-    "symbol": "ACC",
-    "price": 1209.5,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 20 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "rsi_os_LINDEINDIA_2026-12-03 12:15",
-    "time": "2026-12-03 12:15",
-    "symbol": "LINDEINDIA",
-    "price": 6578.5,
-    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 18.46</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "ha16_green_HEROMOTOCO_2026-12-03 11:15",
-    "time": "2026-12-03 11:15",
-    "symbol": "HEROMOTOCO",
-    "price": 5356.5,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 16 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "ha16_green_GODREJPROP_2026-12-03 11:15",
-    "time": "2026-12-03 11:15",
-    "symbol": "GODREJPROP",
-    "price": 1875.5,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 20 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "rsi_ob_THERMAX_2026-12-03 10:15",
-    "time": "2026-12-03 10:15",
-    "symbol": "THERMAX",
-    "price": 2730.6,
-    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 82.88</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "rsi_ob_HAL_2026-12-03 09:15",
-    "time": "2026-12-03 09:15",
-    "symbol": "HAL",
-    "price": 5549.0,
-    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 80.91</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "ha16_green_EXIDEIND_2026-12-02 13:15",
-    "time": "2026-12-02 13:15",
-    "symbol": "EXIDEIND",
-    "price": 384.55,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 17 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "rsi_ob_HAL_2026-12-02 12:15",
-    "time": "2026-12-02 12:15",
-    "symbol": "HAL",
-    "price": 5508.5,
-    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 82.77</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "rsi_ob_POWERINDIA_2026-12-01 13:15",
-    "time": "2026-12-01 13:15",
-    "symbol": "POWERINDIA",
-    "price": 31390.0,
-    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 84.0</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "rsi_ob_HAL_2026-12-01 13:15",
-    "time": "2026-12-01 13:15",
-    "symbol": "HAL",
-    "price": 5460.5,
-    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 83.06</span>",
-    "source": "rsi_hourly_scanner"
   }
 ]
