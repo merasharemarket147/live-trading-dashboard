@@ -1,5 +1,37 @@
 [
   {
+    "id": "15m_IREDA_2026-12-23 15:15_BUY_WICK",
+    "time": "2026-12-23 15:15",
+    "symbol": "IREDA",
+    "price": 116.74,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.12%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_GODIGIT_2026-12-23 15:15_SELL_WICK",
+    "time": "2026-12-23 15:15",
+    "symbol": "GODIGIT",
+    "price": 245.6,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.43%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_BAJAJHLDNG_2026-12-23 15:15_BUY_WICK",
+    "time": "2026-12-23 15:15",
+    "symbol": "BAJAJHLDNG",
+    "price": 11548.0,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.11%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_JKCEMENT_2026-12-23 15:00_SELL_WICK",
+    "time": "2026-12-23 15:00",
+    "symbol": "JKCEMENT",
+    "price": 4994.5,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.08%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
     "id": "ha16_green_GVT&D_2026-12-23 13:15",
     "time": "2026-12-23 13:15",
     "symbol": "GVT&D",
@@ -4765,38 +4797,6 @@
     "symbol": "POLICYBZR",
     "price": 1208.1,
     "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 1.73%)</span>",
-    "source": "hourly_wick_scanner"
-  },
-  {
-    "id": "1h_NAVINFLUOR_2026-12-09 09:15_SELL",
-    "time": "2026-12-09 09:15",
-    "symbol": "NAVINFLUOR",
-    "price": 11457.0,
-    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 3.46%)</span>",
-    "source": "hourly_wick_scanner"
-  },
-  {
-    "id": "15m_NAVINFLUOR_2026-12-09 09:15_SELL_WICK",
-    "time": "2026-12-09 09:15",
-    "symbol": "NAVINFLUOR",
-    "price": 11441.0,
-    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 3.6%)</span>",
-    "source": "scanner_15m_wick"
-  },
-  {
-    "id": "15m_MCX_2026-12-09 09:15_BUY_WICK",
-    "time": "2026-12-09 09:15",
-    "symbol": "MCX",
-    "price": 4109.9,
-    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.18%)</span>",
-    "source": "scanner_15m_wick"
-  },
-  {
-    "id": "1h_KPRMILL_2026-12-09 09:15_SELL",
-    "time": "2026-12-09 09:15",
-    "symbol": "KPRMILL",
-    "price": 1239.4,
-    "signal": "<span style='color:red;font-weight:bold;'>SELL (1h Upper Wick 1.79%)</span>",
     "source": "hourly_wick_scanner"
   }
 ]
