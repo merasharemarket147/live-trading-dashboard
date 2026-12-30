@@ -1,5 +1,69 @@
 [
   {
+    "id": "15m_STARHEALTH_2026-12-30 15:15_SELL_WICK",
+    "time": "2026-12-30 15:15",
+    "symbol": "STARHEALTH",
+    "price": 619.8,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.11%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_LTTS_2026-12-30 15:15_BUY_WICK",
+    "time": "2026-12-30 15:15",
+    "symbol": "LTTS",
+    "price": 4450.1,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.4%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_LINDEINDIA_2026-12-30 15:15_SELL_WICK",
+    "time": "2026-12-30 15:15",
+    "symbol": "LINDEINDIA",
+    "price": 5771.5,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.07%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_GODIGIT_2026-12-30 15:15_SELL_WICK",
+    "time": "2026-12-30 15:15",
+    "symbol": "GODIGIT",
+    "price": 248.5,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.45%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_DALBHARAT_2026-12-30 15:15_BUY_WICK",
+    "time": "2026-12-30 15:15",
+    "symbol": "DALBHARAT",
+    "price": 1353.9,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.15%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_CRISIL_2026-12-30 15:15_SELL_WICK",
+    "time": "2026-12-30 15:15",
+    "symbol": "CRISIL",
+    "price": 3791.9,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.0%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_AIIL_2026-12-30 15:15_BUY_WICK",
+    "time": "2026-12-30 15:15",
+    "symbol": "AIIL",
+    "price": 472.1,
+    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.04%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
+    "id": "15m_3MINDIA_2026-12-30 15:15_SELL_WICK",
+    "time": "2026-12-30 15:15",
+    "symbol": "3MINDIA",
+    "price": 26295.0,
+    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.27%)</span>",
+    "source": "scanner_15m_wick"
+  },
+  {
     "id": "rsi_os_UPL_2026-12-30 15:15",
     "time": "2026-12-30 15:15",
     "symbol": "UPL",
@@ -4733,70 +4797,6 @@
     "symbol": "ABSLAMC",
     "price": 888.2,
     "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.09%)</span>",
-    "source": "scanner_15m_wick"
-  },
-  {
-    "id": "ha16_green_MRPL_2026-12-14 15:15",
-    "time": "2026-12-14 15:15",
-    "symbol": "MRPL",
-    "price": 153.2,
-    "signal": "<span style='color:green;font-weight:bold;'>1ST GREEN HA AFTER 26 RED HA (1h)</span>",
-    "source": "ha_16_red_scanner"
-  },
-  {
-    "id": "rsi_ob_TATACOMM_2026-12-14 14:15",
-    "time": "2026-12-14 14:15",
-    "symbol": "TATACOMM",
-    "price": 1884.3,
-    "signal": "<span style='color:red;font-weight:bold;'>OVERBOUGHT (&gt;= 80) | RSI: 80.67</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "rsi_os_WELCORP_2026-12-14 13:15",
-    "time": "2026-12-14 13:15",
-    "symbol": "WELCORP",
-    "price": 2161.0,
-    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 16.34</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "rsi_os_MRPL_2026-12-14 13:15",
-    "time": "2026-12-14 13:15",
-    "symbol": "MRPL",
-    "price": 153.2,
-    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 12.35</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "rsi_os_SJVN_2026-12-14 11:15",
-    "time": "2026-12-14 11:15",
-    "symbol": "SJVN",
-    "price": 51.95,
-    "signal": "<span style='color:green;font-weight:bold;'>OVERSOLD (&lt;= 20) | RSI: 14.22</span>",
-    "source": "rsi_hourly_scanner"
-  },
-  {
-    "id": "15m_BAJAJHLDNG_2026-12-14 10:00_BUY_WICK",
-    "time": "2026-12-14 10:00",
-    "symbol": "BAJAJHLDNG",
-    "price": 12090.0,
-    "signal": "<span style='color:green;font-weight:bold;'>BUY 15m (Low Wick 1.43%)</span>",
-    "source": "scanner_15m_wick"
-  },
-  {
-    "id": "15m_IREDA_2026-12-14 09:45_SELL_WICK",
-    "time": "2026-12-14 09:45",
-    "symbol": "IREDA",
-    "price": 121.62,
-    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.62%)</span>",
-    "source": "scanner_15m_wick"
-  },
-  {
-    "id": "15m_TATACOMM_2026-12-14 09:30_SELL_WICK",
-    "time": "2026-12-14 09:30",
-    "symbol": "TATACOMM",
-    "price": 1795.0,
-    "signal": "<span style='color:red;font-weight:bold;'>SELL 15m (Up Wick 1.19%)</span>",
     "source": "scanner_15m_wick"
   }
 ]
